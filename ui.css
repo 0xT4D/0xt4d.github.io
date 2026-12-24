@@ -334,6 +334,13 @@ html.live:not(.away) .refining{bottom:auto;left:auto;right:48px;top:calc(var(--b
 .look{display:none}
 .spot.wake span{display:inline;opacity:1;transform:none;margin-bottom:-16px}
 .spot.wake:hover,.spot.wake:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:16px}
+.spot.headset{border-radius:16px}
+.spot.headset span{margin-bottom:-34px}
+.spot.headset.laid{align-items:flex-start}
+.spot.headset.laid span{margin:-34px 0 0}
+.spot.headset:is(:hover,:focus-visible) span{display:inline;opacity:1;transform:none}
+.spot.headset:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media (hover:none){.spot.headset span{display:inline;opacity:1;transform:none;font-size:12px}}
 .down{position:absolute;left:14px;top:calc(var(--bar) + 12px);background:#0c0b0ae0;border-color:#ffffff40;border-radius:999px;font-size:14px;will-change:opacity}
 .down.off{opacity:.001}
 #ui>.down.off{pointer-events:none}
