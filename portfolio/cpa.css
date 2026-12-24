@@ -1,0 +1,114 @@
+.atk{--paper:#f7f8f6;--ink:#12161a;--soft:#4b5359;--faint:#c9cecc;--gold:#7a5200;--metal:linear-gradient(168deg,#8d6418 0%,#e9c066 16%,#fff1c4 27%,#d9a640 42%,#b27d22 63%,#e2b554 82%,#9b6f1d 100%);
+  position:relative;background:var(--paper);color:var(--ink);font:400 16px/1.5 Plex,system-ui,sans-serif;font-variant-numeric:tabular-nums;isolation:isolate;container-type:inline-size}
+.atk[data-theme=dark]{--paper:#101214;--ink:#e6e9e6;--soft:#a9b1b0;--faint:#3a4043;--gold:#f0bd5a;color-scheme:dark}
+.atk *{box-sizing:border-box}
+.atk p,.atk h2,.atk h3,.atk ol{margin:0;padding:0}
+.atk [hidden]{display:none!important}
+.atk .atk-actions [hidden]{display:block!important;visibility:hidden}
+.atk-notice{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);font-size:14px;font-weight:600;padding:7px clamp(16px,4.4cqi,64px)!important}
+.atk-stage{position:relative;display:grid;padding:30px var(--pad) 0;overflow-x:clip;--pad:clamp(16px,4.4cqi,64px)}
+.atk-stage>*{min-width:0}
+.atk-gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.atk h2{font:640 clamp(46px,6.2cqi,92px)/.92 Archivo,system-ui,sans-serif;font-stretch:118%;letter-spacing:-.035em}
+.atk-head{grid-area:head;z-index:2}
+.atk-caption{min-height:80px;max-width:54ch}
+.atk h2+.atk-caption{margin-top:16px}
+.atk h3{font:650 19px/1.35 Archivo,system-ui,sans-serif}
+.atk-more{color:var(--soft)}
+.atk button{font:inherit;color:inherit;cursor:pointer}
+.atk :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.atk-actions{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:10px}
+.atk-main{background:var(--ink);color:var(--paper)!important;border:0;border-radius:3px;font-weight:600!important;min-height:46px;padding:0 24px;min-width:168px}
+.atk-skip,.atk-reset{background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.atk-skip:hover,.atk-reset:hover{text-decoration-thickness:2px}
+.atk-steps{grid-area:steps;display:flex;height:46px;align-items:center;z-index:2}
+.atk-steps button{width:30px;height:30px;border:0;background:none;color:var(--soft);padding:0;border-bottom:2px solid var(--faint)}
+.atk-steps button[aria-current]{color:var(--ink);font-weight:600;border-color:var(--gold)}
+.atk-dut{grid-area:dut;display:flex;flex-direction:row-reverse;align-items:center;gap:22px;z-index:3;margin-top:-12px}
+.atk-package{position:relative;width:250px;height:250px;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.atk-chip{width:100%;height:100%;display:block}
+.atk-chip .pad{fill:var(--faint);opacity:.55}.atk-shadow{fill:#0b1420;opacity:.42}
+.atk-mark{font:600 13px Archivo,sans-serif;fill:#cfd3d2;letter-spacing:.02em}
+.atk-scan{position:absolute;left:15.333%;top:15.333%;width:69.333%;height:69.333%}
+.atk-probe{position:absolute;left:calc(15.333% + 69.333%*var(--x));top:calc(15.333% + 69.333%*var(--y));width:46px;height:46px;margin:-23px;border-radius:50%;cursor:grab}
+.atk-probe:active{cursor:grabbing}
+.atk-probe:focus-visible{outline-color:var(--gold)}
+/* a near-field loop: a turned metal ring on a cable */
+.atk-probe:before{content:"";position:absolute;inset:3px;border-radius:50%;background:conic-gradient(from 40deg,#6d7478,#fdfefe 12%,#a9b0b3 26%,#fff 41%,#6a7175 58%,#eef1f1 74%,#878e92 88%,#6d7478);-webkit-mask:radial-gradient(circle,#0000 12.5px,#000 13.2px);mask:radial-gradient(circle,#0000 12.5px,#000 13.2px)}
+.atk-probe:after{content:"";position:absolute;left:35px;top:8px;width:190px;height:9px;transform-origin:0 50%;transform:rotate(-38deg);border-radius:3px;background:linear-gradient(90deg,#0000 0,#0000 2px,#c9a14a 2px,#f3d78c 12px,#a77a26 22px,#0000 22px),linear-gradient(#767d81,#fff 32%,#a8afb2 55%,#5c6367);-webkit-mask:linear-gradient(90deg,#000 45%,#0000);mask:linear-gradient(90deg,#000 45%,#0000)}
+.atk-probe i{position:absolute;inset:18px;border-radius:50%;background:#e9b94c}
+.atk-package{filter:none}
+.atk-package:before{content:"";position:absolute;z-index:1;left:0;top:0}
+.atk-signal{width:210px;text-align:right}
+.atk-signal strong{font:650 19px/1.35 Archivo,system-ui,sans-serif}
+.atk-signal p{color:var(--soft);font-size:14px;line-height:1.45}
+.atk-scope{grid-area:scope;position:relative;height:170px}
+.atk-scope span{position:absolute;font-size:13px;color:var(--soft);white-space:nowrap}
+.atk-y{left:0;bottom:-22px}.atk-x{right:0;top:-6px}
+.atk-scope:before{content:"";position:absolute;left:0;right:0;top:50%;height:9px;opacity:0;transition:opacity .4s;border-bottom:1px solid var(--soft);background:repeating-linear-gradient(90deg,var(--soft) 0 1px,#0000 1px 6.25%)}
+.atk[data-mode=idle] .atk-scope:before{opacity:.7}
+.atk-cycle{width:5%;height:9px;margin-left:-2.5%;bottom:4px;border:solid var(--gold);border-width:0 2px 2px}
+.atk-count{grid-area:count;z-index:2;line-height:1}
+.atk-count b{display:block;font:640 54px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.03em}
+.atk-count span{font-size:14px;color:var(--soft)}
+.atk-land{grid-area:land;position:relative;height:clamp(420px,30cqi,560px);margin:-86px calc(-1*var(--pad)) 0;pointer-events:none;z-index:1}
+.atk-land>div,.atk-ticks span,.atk-spires span{position:absolute;left:0;top:0}
+.atk-tip{opacity:0;white-space:nowrap}
+.atk-tip,.atk-ghost,.atk-reading,.atk-count,.atk-key>p{text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 5px var(--paper),0 0 8px var(--paper),0 0 8px var(--paper)}
+.atk-tip b{position:absolute;transform:translate(-50%,-100%);bottom:auto;top:-28px;font:680 46px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.03em}
+.atk-tip span{position:absolute;top:-26px;left:0;transform:translateX(-50%);font-size:14px;font-weight:600}
+.atk-tip.found b{color:var(--gold)}
+.atk-ghost{opacity:0;white-space:pre;font-size:13px;color:var(--soft)}
+.atk-ghost{margin:-22px 0 0 -26px}
+.atk-ticks span{text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 5px var(--paper),0 0 6px var(--paper);font-size:13px;color:var(--soft);margin:4px 0 0 -8px}
+.atk-spires span{opacity:0;font:680 20px/1 Archivo,sans-serif;color:var(--gold);margin:-22px 0 0 -12px;text-shadow:0 0 4px var(--paper),0 0 4px var(--paper),0 0 4px var(--paper)}
+.atk-reading{grid-area:reading;z-index:2;display:grid;align-content:start;gap:2px;min-height:92px;font-size:14px;color:var(--soft)}
+.atk-reading b{color:var(--ink);font-weight:600}
+.atk-key{grid-area:key;position:relative;z-index:2;margin-top:-6px}
+.atk-key>p{font-size:14px;color:var(--soft)}
+.atk-chipkey{position:absolute;right:0;top:0}
+.atk-key ol{list-style:none;display:grid;grid-template-columns:repeat(16,1fr);gap:clamp(4px,.7cqi,10px);margin-top:6px}
+/* gold fingers of an edge connector: each fills as the evidence for its byte grows */
+.atk-key button{position:relative;display:block;width:100%;height:92px;border:1.5px solid var(--faint);border-bottom:0;border-radius:7px 7px 0 0;background:none;padding:0;overflow:hidden;text-align:center}
+.atk-key button:before{content:"";position:absolute;inset:0;background:var(--metal);transform:translateY(calc(100% - 100%*var(--level,0)));transition:transform .25s linear;opacity:.55}
+.atk-key button.found{border-color:#a8761d}
+.atk-key button.found:before{opacity:1;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.atk-key button.found:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 35%,#fffc 50%,#fff0 65%);animation:atk-glint .9s .15s both}
+@keyframes atk-glint{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+.atk-key small{position:absolute;left:0;right:0;top:7px;font-size:13px;color:var(--soft)}
+.atk-key b{position:absolute;left:0;right:0;top:32px;font:640 clamp(20px,2.2cqi,32px)/1.1 Archivo,sans-serif}
+.atk-key button:not(.found) :is(b,small){color:var(--ink)}
+.atk[data-theme=dark] .atk-key button:not(.found):before{opacity:.34}
+.atk-key .found b,.atk-key .found small{color:#1a1204}
+.atk-key .focus{border-color:var(--ink);border-width:2.5px}
+.atk-foot{position:relative;padding:14px clamp(16px,4.4cqi,64px) 22px!important;color:var(--soft);font-size:14px;border-top:3px solid var(--ink)}
+.atk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.atk-flat .atk-gl,.atk-flat .atk-land,.atk-flat .atk-scope{visibility:hidden}
+.atk[data-mode=done] .atk-steps{visibility:hidden}
+/* Layout follows the width of the container, not of the window. */
+@container(min-width:1120px){
+  .atk-stage{grid-template:"head count dut" auto "head reading dut" auto "head steps dut" 1fr "scope scope scope" auto "land land land" auto "key key key" auto/minmax(0,545px) minmax(150px,1fr) auto;column-gap:55px}
+  .atk-count{padding-top:14px}.atk .atk-reading{margin-top:22px}
+  .atk-steps{align-self:end}
+}
+@container(max-width:1119.9px){
+  .atk-stage{grid-template:"head dut" auto "steps dut" auto "scope scope" auto "reading count" auto "land land" auto "key key" auto/minmax(0,1fr) auto;column-gap:24px}
+  .atk-dut{flex-direction:column;align-items:flex-end;gap:4px;align-self:start}
+  .atk-count{text-align:right}.atk .atk-reading,.atk-count{margin-top:22px}
+  .atk-scope{margin-top:34px}.atk-y{bottom:auto;top:-22px}.atk-x{top:-22px}
+  .atk-land{margin-top:-120px}
+}
+@container(max-width:719.9px){
+  .atk-stage{padding-top:18px;grid-template:"head head" auto "steps steps" auto "dut dut" auto "scope scope" auto "reading count" auto "land land" auto "key key" auto/minmax(0,1fr) auto}
+  .atk-caption{min-height:104px}.atk h2+.atk-caption{margin-top:10px}
+  .atk-actions{gap:4px 16px}.atk-main{padding:0 18px;min-width:150px}
+  .atk-dut{flex-direction:row;gap:14px;align-items:center;margin-top:34px}
+  .atk-package{width:178px;height:178px;flex:none;margin-left:-14px}.atk-signal{text-align:left;width:auto}
+  .atk-scope{height:124px;margin:26px calc(-1*var(--pad)) 0}.atk-y{left:var(--pad);bottom:auto;top:-20px}.atk-x{right:var(--pad);top:-20px}
+  .atk .atk-reading{font-size:13px;margin-top:14px}.atk-count{margin-top:14px}.atk-count b{font-size:38px}
+  .atk-land{height:390px;margin-top:-140px}
+  .atk-key ol{grid-template-columns:repeat(8,1fr);row-gap:0}.atk-key button{height:58px}.atk-key b{top:23px;font-size:21px}.atk-key small{top:4px;line-height:1.3}
+  .atk-chipkey{position:static!important;margin-bottom:4px!important}
+  .atk-tip b{font-size:36px}.atk-spires span{font-size:15px;margin:-17px 0 0 -9px}
+}
+@media(prefers-reduced-motion:reduce){.atk *,.atk *:before,.atk *:after{animation:none!important;transition:none!important}.atk-key button.found:after{display:none}}
